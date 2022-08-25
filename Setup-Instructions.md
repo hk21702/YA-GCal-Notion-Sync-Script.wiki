@@ -1,8 +1,8 @@
-### Notion API/Integration Setup
+## Notion API/Integration Setup
 
 TODO. For now just look up how to do this. There are lots of tutorials out there and its fast and simple. Remember, NEVER share your integration key! You will need it later in the setup process though.
 
-### Database
+## Database
 
 Set up your database with the following properties. You may add additional properties or reorder them, but the ones shown are required.
 
@@ -20,22 +20,22 @@ Share your database with the Notion Integration you set up earlier!
 **_Do not touch the values under Event ID, Calendar ID, or Last Sync._**
 Name, Date, Tags, Calendar, Description can all have its values be modified by the user. Do note that the script expects that the Calendar selected matches what is defined as the calendar name (The dictionary key, not the value) in the CalendarIds file.
 
-#### Tags
+### Tags
 If you'd like, add the Tag `Cancelled/Removed` to _Tags_ such that you may delete events from Notion. The color does not matter. This can also be changed to a different name if as long as you modify the global variable in the main script.
 
-### Google Apps Script Setup
+## Google Apps Script Setup
 
 Go to [Google Apps Scripts](https://script.google.com/home/start) and create a new project.
 
-#### Scripts
+### Scripts
 
 Copy the contents of `main.js` and `calendarIds.js` from this Github repository into separate files within your project. Naming your file is not required but is recommended!
 
-#### Adding the Calendar Service
+### Adding the Calendar Service
 
 In the editor view which you should still be in currently, click the plus button next to **Services**. Then, in the popup, set the identifier field to ```Calendar``` or just search for the Google Calendar service. Then go ahead and click **add** on the popup and the calendar service should be added to the project.
 
-#### Setting up your keys
+### Setting up your keys
 
 Go into your project settings within Apps Script by clicking the cogwheel icon on the left side of the screen.
 
@@ -57,7 +57,7 @@ By default, the script will only sync with your primary google calendar. If you 
 
 You can find you calendar ID by going to your calendar's settings, and going to the *Integrate Calendar* section. The ID is the one labeled *Calendar ID* and will look something like ```abcdefg1234@group.calendar.google.com```. Note that this process shouldn't be required for your primary calendar. By default, the calendarIds.js file is already setup to handle that by using the primary keyword.
 
-#### Triggers
+### Triggers
 
 Triggers is an Apps Script feature that allows for the script to be ran automatically based on a variety of events. Triggers can be set to activate at a certain time, every x amount of time, whenever your Google Calendar is updated, and more!
 
@@ -69,5 +69,5 @@ To set up the calendar update trigger, set the **event source** to be ```From ca
 
 To set up interval based triggers, set the **event source** to ```Time-driven```. Pick anything for the type of time based trigger though it should probably be set to something like every 15 minutes.
 
-#### First Run
+### First Run
 Once you got to this point in the process, you should be all done with the setup! It is recommended that you manually trigger the script once though so you can give your script access to GCal. Go back to the main script by clicking the button on the left hand side that looks like ```< >``` labeled editor. Make sure that the script being shown is the big main one. Then, ensure that the drop down menu next to the Run and Debug buttons is set to ```main```. Then, you can click **Run** or **Debug** to run the script! On your first run, the script will ask you to give access to GCal. A popup should come up asking you to sign in, give access, and all that. Do as its told and allow the script to access GCal.
