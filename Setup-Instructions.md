@@ -1,6 +1,6 @@
 ## Notion API/Integration Setup
 
-TODO. For now just look up how to do this. There are lots of tutorials out there and its fast and simple. Remember, NEVER share your integration key! You will need it later in the setup process though.
+Head to the Notion [integration site](https://www.notion.so/my-integrations) and create a new integration. You may name it whatever you'd like, just make sure that you select the correct associated workspace and give the integration full content capabilities. Comment capabilities are not required. Afterwards, you can simply submit. Keep your integration as an internal integration. Save your internal integration token for use later in the setup process. For your own security and safety, make sure you do not share this token with others! 
 
 ## Database
 
