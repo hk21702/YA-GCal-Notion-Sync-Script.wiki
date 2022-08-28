@@ -15,10 +15,11 @@ Set up your database with the following properties. You may add additional prope
 
 The listed property names are the default names. You may change them, but these modification needs to also be applied to the constants at the top of the script.
 
-Share your database with the Notion Integration you set up earlier!
-
 **_Do not touch the values under Event ID, Calendar ID, or Last Sync._**
 Name, Date, Tags, Calendar, Description can all have its values be modified by the user. Do note that the script expects that the Calendar selected matches what is defined as the calendar name (The dictionary key, not the value) in the CalendarIds file.
+
+### Share with Integration
+Share your database with the Notion Integration you set up earlier! On the top right corner of Notion, you should see a button labeled **Share**. Click on it, then use the popup to invite the integration you made earlier to have full edit access to the database.
 
 ### Tags
 If you'd like, add the Tag `Cancelled/Removed` to _Tags_ such that you may delete events from Notion. The color does not matter. This can also be changed to a different name if as long as you modify the global variable in the main script.
