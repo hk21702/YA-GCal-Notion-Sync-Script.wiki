@@ -11,3 +11,7 @@ Try doing a full sync. Set the constant `FULL_SYNC` to `true` and then manually 
 This is usually harmless. Most of the time it is caused by a weird quirk in GCal and its sync token and deleted/cancelled events. Typically using the GCal sync token means that the GCal API will only list new events and event updates that it thinks it hasn't ever told the script before in previous runs. However, for some reason, the API sometimes will return deleted events for multiple runs. Since the page most likely has been archived on the first time the cancellation showed up, the script won't be able to find the event and thus will just ignore it.
 
 Other times, the event was just created and then deleted before the script had a chance to sync. For instance, on the first run or a full sync, the API will list events that were deleted before, but these events may have never been pushed to the Notion database in the first place. This situation is also harmless.
+
+## How many events will the script pull?
+
+By default, per calendar, the script will grab at most 20 events, starting from 30 days prior to the current date. These settings can be tinkered with in the script, but be warned, there are hard limits set by the GCal API!
