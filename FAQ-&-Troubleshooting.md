@@ -12,6 +12,10 @@ This is usually harmless. Most of the time it is caused by a weird quirk in GCal
 
 Other times, the event was just created and then deleted before the script had a chance to sync. For instance, on the first run or a full sync, the API will list events that were deleted before, but these events may have never been pushed to the Notion database in the first place. This situation is also harmless.
 
+## I got an execution timeout error!
+
+You may have too many events that are being synced such that Google Apps script hit its limit and decided to stop running the script. Unfortunately, there isn't much that can be done about this. Try syncing only one calendar at a time. Maybe split events up into more calendars. The first full sync will be the most painful as afterwards, the script only takes into consideration events that have been updated, or have been created since the last run.
+
 ## How many events will the script pull?
 
-By default, per calendar, the script will grab all events, starting from 30 days prior to the current date. Recurring events seem to be limited up to 30 reptations. These settings can be tinkered with in the script, but be warned, there are hard limits set by the GCal API!
+By default, per calendar, the script will grab all events, starting from 30 days prior to the current date. Recurring events seem to be limited up to 30 reptations. These settings can be tinkered with in the script, but be warned, there are hard limits set by the GCal API! If you have too many events to be synced, you may run into an execution runtime error, where the script doesn't get to finish before Google Apps script decides to give up on it.
