@@ -5,3 +5,9 @@ Make sure that you Notion calendar is showing by Date, not sync date! Sync date 
 ## No events show up but there is no error message in the console.
 
 Try doing a full sync. Set the constant `FULL_SYNC` to `true` and then manually run the script as normal. This refreshes the sync token such that the GCal API will give the script information about all the events in the calendars, not just the ones it thinks haven't been updated yet. Remember to reset `FULL_SYNC` to `false` after your sync run because keeping it on can cause issues with events showing up later on if you have a lot of events and is also just less efficient.
+
+## The console says that some event is cancelled, but then says that it can't find the corresponding page in Notion.
+
+This is usually harmless. Most of the time it is caused by a weird quirk in GCal and its sync token and deleted/cancelled events. Typically using the GCal sync token means that the GCal API will only list new events and event updates that it thinks it hasn't ever told the script before in previous runs. However, for some reason, the API sometimes will return deleted events for multiple runs. Since the page most likely has been archived on the first time the cancellation showed up, the script won't be able to find the event and thus will just ignore it.
+
+Other times, the event was just created and then deleted before the script had a chance to sync. For instance, on the first run or a full sync, the API will list events that were deleted before, but these events may have never been pushed to the Notion database in the first place. This situation is also harmless.
