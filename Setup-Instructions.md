@@ -22,7 +22,9 @@ Name, Date, Tags, Calendar, Description can all have its values be modified by t
 Share your database with the Notion Integration you set up earlier! On the top right corner of Notion, you should see a button labeled **Share**. Click on it, then use the popup to invite the integration you made earlier to have full edit access to the database.
 
 ### Tags
-If you'd like, add the Tag `Cancelled/Removed` to _Tags_ such that you may delete events from Notion. The color does not matter. This can also be changed to a different name if as long as you modify the global variable in the main script.
+If you'd like, add the tag `Cancelled/Removed` to _Tags_ such that you may delete events from Notion. The color does not matter. This can also be changed to a different name if as long as you modify the global variable in the main script.
+
+Also, add the tag `Ignore Sync` to _Tags_. This tag will make it such that that page will not sync to GCal, and events with a matching event ID will not be synced from GCal.
 
 ## Google Apps Script Setup
 
