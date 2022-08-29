@@ -14,4 +14,4 @@ Other times, the event was just created and then deleted before the script had a
 
 ## How many events will the script pull?
 
-By default, per calendar, the script will grab at most 20 events, starting from 30 days prior to the current date. These settings can be tinkered with in the script, but be warned, there are hard limits set by the GCal API!
+By default, per calendar, the script will grab at most 20 events, starting from 30 days prior to the current date. Each instance of a recurring event counts as a single event. These settings can be tinkered with in the script, but be warned, there are hard limits set by the GCal API!
