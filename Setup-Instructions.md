@@ -20,7 +20,7 @@ The listed property names are the default names. You may change them, but these 
 Name, Date, Tags, Calendar, Description can all have its values be modified by the user. Do note that the script expects that the Calendar selected matches what is defined as the calendar name (The dictionary key, not the value) in the CalendarIds file.
 
 ### Connect with Integration
-Connect your database with the Notion Integration you set up earlier! On the top right corner of Notion, you should see a button labeled with three dots. Click on it, then use click on **Add Connections** at the bottom. Search for the integration you made earlier, and select it!
+Connect your database with the Notion Integration you set up earlier! On the top right corner of Notion, you should see a button labeled with three dots. Click on it, then **Add Connections** at the bottom of the popup. Search for the integration you made earlier and select it!
 ### Tags
 If you'd like, add the tag `Cancelled/Removed` to _Tags_ such that you may delete events from Notion. The color does not matter. This can also be changed to a different name if as long as you modify the global variable in the main script.
 
