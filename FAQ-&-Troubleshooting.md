@@ -22,7 +22,7 @@ By default, per calendar, the script will grab all events, starting from 30 days
 
 ## Full day GCal events show up as two-day events in Notion!
 
-This is a known thing relating to time zones being funky in Google apps script. Some people had success in fixing it by going into their project settings and changing to a different "timezone" that has the same GMT offset such that the actual time doesn't really change in reality.
+This is a known thing relating to time zones being funky in Google apps script. Some people had success in fixing it by changing their project to a different "timezone" that has the same GMT offset such that the actual time doesn't really change in reality. You can do this in the project settings using their dropdown. More specific options become available by enabling `Show "appsscript.json" manifest file in editor` in the settings, and then changing the `timeZone` field of `appscript.json` using the editor. Time zones that seem to work include but are not limited to `America/New_York` and `Etc/GMT+1`.
 
 ## I have a lot of events and the script times out before finishing!
 
