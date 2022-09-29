@@ -14,7 +14,11 @@ Other times, the event was just created and then deleted before the script had a
 
 ## I got an execution timeout error!
 
-You may have too many events that are being synced such that Google Apps script hit its limit and decided to stop running the script. Unfortunately, there isn't much that can be done about this. Try syncing only one calendar at a time. Maybe split events up into more calendars. The first full sync will be the most painful as afterwards, the script only takes into consideration events that have been updated, or have been created since the last run.
+You may have too many events that are being synced such that Google Apps script hit its limit and decided to stop running the script. Unfortunately, there isn't much a lot that can be done about this.
+
+There are a few things you can try doing. Firstly, try syncing only one calendar at a time from GCal to Notion. Keep full_sync false and add calendars one at a time to the calendar dictionary. Unfortunately, this only really works if your events are spread out between calendars. Maybe split events up into more calendars. The first full sync will be the most painful as afterwards, the script only takes into consideration events that have been updated or have been created since the last run.
+
+A different workaround is to restrict the timeframe that the script will fetch events from your GCal calendar. Find the line `options.timeMax = getRelativeDate(365, 0).toISOString();` and uncomment it. By default, it will set the max date to 365 days in the future, relative to the current date. You can change this however you'd like. Unfortunately, by limitation of the GCal API, this timeframe can only be set in full_sync mode. It cannot be modified in non full_sync mode, and the timeframe is not a shifting timeframe, meaning the max date does not shift forward as time passes.
 
 ## How many events will the script pull?
 
@@ -23,9 +27,3 @@ By default, per calendar, the script will grab all events, starting from 30 days
 ## Full day GCal events show up as two-day events in Notion!
 
 This is a known thing relating to time zones being funky in Google apps script. Some people had success in fixing it by changing their project to a different "timezone" that has the same GMT offset such that the actual time doesn't really change in reality. You can do this in the project settings using their dropdown. More specific options become available by enabling `Show "appsscript.json" manifest file in editor` in the settings, and then changing the `timeZone` field of `appscript.json` using the editor. Time zones that seem to work include but are not limited to `America/New_York` and `Etc/GMT+1`.
-
-## I have a lot of events and the script times out before finishing!
-
-There are a few things you can try doing. Firstly, try syncing only one calendar at a time from GCal to Notion. Keep full_sync false and add calendars one at a time to the calendar dictionary. Unfortunately, this only really works if your events are spread out between calendars.
-
-A different workaround is to restrict the timeframe that the script will fetch events from your GCal calendar. Find the line `options.timeMax = getRelativeDate(365, 0).toISOString();` and uncomment it. By default, it will set the max date to 365 days in the future, relative to the current date. You can change this however you'd like. Unfortunately, by limitation of the GCal API, this timeframe can only be set in full_sync mode. It cannot be modified in non full_sync mode, and the timeframe is not a shifting timeframe, meaning the max date does not shift forward as time passes.
