@@ -1,3 +1,4 @@
+# FAQ
 ## Why do all my events show up on the Notion calendar on the same day?
 
 Make sure that you Notion calendar is showing by Date, not sync date! Sync date is an internal property used by the script that you mostly do not care about and should just leave a lone. The date property you probably want to use for your calendar is ```Date```.
@@ -27,3 +28,13 @@ By default, per calendar, the script will grab all events, starting from 30 days
 ## Full day GCal events show up as two-day events in Notion!
 
 This is a known thing relating to time zones being funky in Google apps script. Some people had success in fixing it by changing their project to a different "timezone" that has the same GMT offset such that the actual time doesn't really change in reality. You can do this in the project settings using their dropdown. More specific options become available by enabling `Show "appsscript.json" manifest file in editor` in the settings, and then changing the `timeZone` field of `appscript.json` using the editor. Time zones that seem to work include but are not limited to `America/New_York` and `Etc/GMT+1`.
+
+# Common Errors
+
+## _____ is expected to be _____
+
+![Example of error type. Calendar ID is expected to be Rich Text](https://user-images.githubusercontent.com/74798798/202646373-bcb0ce11-c58b-410a-9467-7f3851490c40.png)
+
+This error is most commonly caused by the database being setup incorrectly. The name of your column is correct, but the data type for that column was incorrectly set. Pay attention to the error message for information about what column is causing issues, and the data type that is expected for that column.
+
+An alternative/confounding cause for this error is caused by improper modification of the expected column names in main.js. Make sure that if you modify the names associated with the columns, that the column still has the correct data type as indicated by the setup instructions. Match the name of the constant in the script, to the data type of the [instructions](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Setup-Instructions#database). Then make sure that the assigned value to that constant in the script is the name of a column with a matching data type!
