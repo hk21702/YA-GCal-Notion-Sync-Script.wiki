@@ -4,7 +4,7 @@ Head to the Notion [integration site](https://www.notion.so/my-integrations) and
 
 ## Database
 
-Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases.
+Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can just embed the database as a view in your other pages if you would like.
 
 Set up your database with the following properties. You may add additional properties or reorder them, but the ones shown are required.
 
