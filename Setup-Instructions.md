@@ -4,6 +4,8 @@ Head to the Notion [integration site](https://www.notion.so/my-integrations) and
 
 ## Database
 
+Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases.
+
 Set up your database with the following properties. You may add additional properties or reorder them, but the ones shown are required.
 
 ![Database Image](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/images/database.png?raw=true)
