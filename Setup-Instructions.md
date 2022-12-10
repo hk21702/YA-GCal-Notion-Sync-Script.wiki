@@ -10,7 +10,9 @@ Set up your database with the following properties. You may add additional prope
 
 ![Database Image](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/images/database.png?raw=true)
 
-|Default Property Name| Property Type | Editability | Script Constant  |
+[[l|PN]]
+
+|Default Property Name  | Property Type | Editability | Script Constant  |
 | ---- | ---- | ---- | ----|
 | Name | Title | ✅ Editable | NAME_NOTION |
 | Date | Date | ✅ Editable | DATE_NOTION |
@@ -33,6 +35,7 @@ Set up your database with the following properties. You may add additional prope
 
 </details>
 
+#### [[Default Property Names|PN]]: 
 The listed property names are the default names. You may change them, but these modification needs to also be applied to the constants at the top of the script.
 
 **_Do not touch the values under Event ID, Calendar ID, or Last Sync._**
