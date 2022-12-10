@@ -1,9 +1,18 @@
-These customization options are enabled or disabled (true/false) using the constants declared at the start of the script.
+The script supports a number of customizable options that are configured using the constants declared [at the start of the script](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/76d292691a727c4a4d698dc30358f6f1ff508fd7/main.js#L1-L18). If you're even just a little familiar with coding, then you should be able to modify these without much issue. If not, please read the formatting instructions below before continuing!
+
+<details>
+<summary> Formatting instructions </summary>
+
+TODO 😞 
+</details>
+
+# Boolean Options
+These customization options can be either enabled or disabled (true/false).
 
 ## ARCHIVE_CANCELLED_EVENTS 
 Default = true
 
-Whenever or not pages tagged as removed/cancelled should be archived by the script.
+Whether or not pages tagged as removed/cancelled should be archived by the script.
 
 ## DELETE_CANCELLED_EVENTS 
 Default = true
@@ -20,6 +29,7 @@ Default = false
 
 Whenever or not a full sync should be done when pulling events from GCal. Should only really be used when events are missing. The sync token is discarded, and the GCal API will list as many events as it can when called, ignoring whenever or not those events have been updated or are new.
 
+# String Options
 ## Changing property/tag names.
 
 To change the property and tag names from the default ones used by the script, not only do you need to change them in Notion, but you also need to change the corresponding constant in the script. All of these constants are declared at the very start of the script and are in all caps. Make sure the strings you set to these constants match what you are using in the database!
