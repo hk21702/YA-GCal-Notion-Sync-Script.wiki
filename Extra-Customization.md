@@ -1,4 +1,27 @@
-The script supports a number of customizable options that are configured using the constants declared [at the start of the script](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/76d292691a727c4a4d698dc30358f6f1ff508fd7/main.js#L1-L18). If you're even just a little familiar with coding, then you should be able to modify these without much issue. If not, please read the formatting instructions below before continuing!
+The script supports a number of customizable options that are configured using the constants declared [at the very top of the script](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/76d292691a727c4a4d698dc30358f6f1ff508fd7/main.js#L1-L18). 
+
+This section of code will look similar to the following:
+```javascript
+const NAME_NOTION = "Name";
+const DATE_NOTION = "Date";
+const TAGS_NOTION = "Tags";
+const LOCATION_NOTION = "Location";
+const DESCRIPTION_NOTION = "Description";
+
+const EVENT_ID_NOTION = "Event ID";
+const CALENDAR_NAME_NOTION = "Calendar";
+const CALENDAR_ID_NOTION = "Calendar ID";
+const LAST_SYNC_NOTION = "Last Sync";
+
+const ARCHIVE_CANCELLED_EVENTS = true;
+const DELETE_CANCELLED_EVENTS = true;
+const IGNORE_RECENTLY_PUSHED = true;
+const FULL_SYNC = false;
+
+const CANCELLED_TAG_NAME = "Cancelled/Removed";
+const IGNORE_SYNC_TAG_NAME = "Ignore Sync";
+```
+If you're even just a little familiar with coding, then you should be able to modify these without much issue. If not, please read the formatting instructions below before continuing!
 
 <details>
 <summary> Formatting instructions </summary>
