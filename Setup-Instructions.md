@@ -10,11 +10,30 @@ Set up your database with the following properties. You may add additional prope
 
 ![Database Image](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/images/database.png?raw=true)
 
-|Default Property Name| Name  | Date | Tags         | Calendar | Location |Description | Event ID | Calendar ID | Last Sync |
+|Default Property Name| Property Type | Editability | Script Constant [^constants] |
+| ---- | ---- | ---- | ----|
+| Name | Title | ✅ Editable | NAME_NOTION |
+| Date | Date | ✅ Editable | DATE_NOTION |
+| Tags | Multi-select | ✅ Editable | TAGS_NOTION |
+| Calendar | Select | ⚠️ Editable with Restrictions | CALENDAR_NAME_NOTION |
+| Location | Text | ✅ Editable | LOCATION_NOTION |
+| Description | Text | ✅ Editable | DESCRIPTION_NOTION |
+| Event ID | Text | 🚫 Do Not Edit | EVENT_ID_NOTION
+| Calendar ID | Select | 🚫 Do Not Edit | CALENDAR_ID_NOTION |
+| Last Sync | Date | 🚫 Do Not Edit | LAST_SYNC_NOTION |
+
+<details>
+<summary> Alternative database table that may be easier to interpret. </summary>
+
+|Default Property Name| Name | Date | Tags         | Calendar | Location |Description | Event ID | Calendar ID | Last Sync |
 |----- | ----- | ---- | ------------ | -------- | ----------- |----------- | -------- | ----------- | --------- |
 |Property Type| Title | Date | Multi-select | Select   | Text |Text        | Text     | Select      | Date      |
-|Editability| Editable | Editable | Editable | Editable with Restrictions | Editable| Editable | Do Not Edit | Do Not Edit | Do Not Edit |
+|Editability| ✅ Editable | ✅ Editable | ✅ Editable | ⚠️ Editable with Restrictions | ✅ Editable| ✅ Editable | 🚫 Do Not Edit | 🚫 Do Not Edit | 🚫 Do Not Edit |
 |Script Constant| NAME_NOTION | DATE_NOTION| TAGS_NOTION| CALENDAR_NAME_NOTION| LOCATION_NOTION| DESCRIPTION_NOTION| EVENT_ID_NOTION| CALENDAR_ID_NOTION| LAST_SYNC_NOTION|
+
+</details>
+
+[^constants]: Script constants are
 
 The listed property names are the default names. You may change them, but these modification needs to also be applied to the constants at the top of the script.
 
