@@ -29,31 +29,39 @@ If you're even just a little familiar with coding, then you should be able to mo
 TODO 😞 
 </details>
 
+***
+
 # Boolean Options
 These customization options can be either enabled or disabled (true/false). They must be either set to `true` or `false`.
 
 ## ARCHIVE_CANCELLED_EVENTS 
-Default = true
+Default = `true`
 
 Whether or not pages tagged as removed/cancelled should be archived by the script.
 
 ## DELETE_CANCELLED_EVENTS 
-Default = true
+Default = `true`
 
 Whenever or not events marked as canceled in GCal should be tagged as removed/cancelled and then archived by the script.
 
 ## IGNORE_RECENTLY_PUSHED 
-Default = true
+Default = `true`
 
-Whenever or not events recently synced from Notion to GCal should be synced back from GCal to Notion in the same script instance. Note that disabling this option can cause duplicate pages in Notion!
+Whenever or not events recently synchronized from Notion to GCal should be synchronized back from GCal to Notion in the same script instance. Note that disabling this option can cause duplicate pages in Notion!
 
 ## FULL_SYNC
-Default = false
+Default = `false`
 
-Whenever or not a full sync should be done when pulling events from GCal. Should only really be used when events are missing. The sync token is discarded, and the GCal API will list as many events as it can when called, ignoring whenever or not those events have been updated or are new.
+Whether or not a full sync should be done when pulling events from GCal. Should only really be used when events are missing. The sync token is discarded, and the GCal API will list as many events as it can when called, ignoring whenever or not those events have been updated or are new.
+
+***
 
 # String Options
 These options are defined using strings! Remember to surround your entry using quotation marks! `"`
 ## Changing property/tag names.
 
-To change the property and tag names from the default ones used by the script, not only do you need to change them in Notion, but you also need to change the corresponding constant in the script. All of these constants are declared at the very start of the script and are in all caps. Make sure the strings you set to these constants match what you are using in the database!
+To change the property and tag names from the default ones used by the script, not only do you need to change them in Notion, but you also need to change the corresponding constant in the script. All these constants are declared at the very start of the script and are in all caps. Make sure the strings you set these constants to exactly match the corresponding property/tag name you are using in your Notion database!
+
+For the corresponding constants for property names see the [database properties reference table](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Setup-Instructions#database) on the setup page.
+
+For the corresponding constants for tag names, see the [tags reference table](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Setup-Instructions#tags-recommended-but-optional-step) on the setup page.
