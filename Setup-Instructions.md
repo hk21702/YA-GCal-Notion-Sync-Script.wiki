@@ -4,13 +4,13 @@ Head to the Notion [integration site](https://www.notion.so/my-integrations) and
 
 ## Database
 
-Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can just embed the database as a view in your other pages if you would like, the root database just can't be inline.
+Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can just embed the database as a view in your other pages if you would like, the root database just can't be inline. If you intend on modifying the names of properties, take note of the script constants [^1] that refer to the different properties. 
 
 Set up your database with the following properties. You may add additional properties or reorder them, but the ones shown are required.
 
 ![Database Image](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/images/database.png?raw=true)
 
-|Default Property Name| Property Type | Editability | Script Constant [^constants] |
+|Default Property Name| Property Type | Editability | Script Constant  |
 | ---- | ---- | ---- | ----|
 | Name | Title | ✅ Editable | NAME_NOTION |
 | Date | Date | ✅ Editable | DATE_NOTION |
@@ -32,8 +32,6 @@ Set up your database with the following properties. You may add additional prope
 |Script Constant| NAME_NOTION | DATE_NOTION| TAGS_NOTION| CALENDAR_NAME_NOTION| LOCATION_NOTION| DESCRIPTION_NOTION| EVENT_ID_NOTION| CALENDAR_ID_NOTION| LAST_SYNC_NOTION|
 
 </details>
-
-[^constants]: Script constants are
 
 The listed property names are the default names. You may change them, but these modification needs to also be applied to the constants at the top of the script.
 
@@ -97,3 +95,5 @@ To set up interval based triggers, set the **event source** to ```Time-driven```
 
 ### First Run
 Once you got to this point in the process, you should be all done with the setup! It is recommended that you manually trigger the script once though so you can give your script access to GCal. Go back to the main script by clicking the button on the left hand side that looks like ```< >``` labeled editor. Make sure that the script being shown is the big main one. Then, ensure that the drop down menu next to the Run and Debug buttons is set to ```main```. Then, you can click **Run** or **Debug** to run the script! On your first run, the script will ask you to give access to GCal. A popup should come up asking you to sign in, give access, and all that. Do as its told and allow the script to access GCal.
+
+[^1]: Script constants are
