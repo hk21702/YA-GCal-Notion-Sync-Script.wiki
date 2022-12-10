@@ -4,7 +4,7 @@ Head to the Notion [integration site](https://www.notion.so/my-integrations) and
 
 ## Database
 
-Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can just embed the database as a view in your other pages if you would like, the root database just can't be inline. If you intend on modifying the names of properties, take note of the script constants<sup>[?](#script-constants)</sup> that refer to the different properties. 
+Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can still embed the database as a view in other pages, the root database just can't be inline. If you intend on deviating from the default property names and plan to modify them, take note of the script constants<sup>[?](#script-constants)</sup> that refer to the different properties. 
 
 Set up your database with the following properties. You may add additional properties or reorder them, but the ones shown in the table below are required.
 
@@ -29,7 +29,7 @@ Set up your database with the following properties. You may add additional prope
 |----- | ----- | ---- | ------------ | -------- | ----------- |----------- | -------- | ----------- | --------- |
 |Property Type| Title | Date | Multi-select | Select   | Text |Text        | Text     | Select      | Date      |
 |Editability| ✅ Editable | ✅ Editable | ✅ Editable | ⚠️ Editable with Restrictions | ✅ Editable| ✅ Editable | 🚫 Do Not Edit | 🚫 Do Not Edit | 🚫 Do Not Edit |
-|Script Constant| NAME_NOTION | DATE_NOTION| TAGS_NOTION| CALENDAR_NAME_NOTION| LOCATION_NOTION| DESCRIPTION_NOTION| EVENT_ID_NOTION| CALENDAR_ID_NOTION| LAST_SYNC_NOTION|
+|Script Constant| `NAME_NOTION`| `DATE_NOTION`| `TAGS_NOTION`| `CALENDAR_NAME_NOTION`| `LOCATION_NOTION`| `DESCRIPTION_NOTION`| `EVENT_ID_NOTION`| `CALENDAR_ID_NOTION`| `LAST_SYNC_NOTION`|
 
 </details>
 
@@ -57,7 +57,7 @@ These tags should be registered to the Tags multi-select property. You don't nee
 
 | Default Tag Name | [Script Constant](#script-constants) | Corresponding Feature |
 | --- | --- | --- |
-| Cancelled/Removed | `CANCELLED_TAG_NAME `| Deletion of the event from both the Notion Database and GCal. The database entry in Notion will be archived (assuming you have `ARCHIVE_CANCELLED_EVENTS `enabled) and the corresponding GCal event will be removed. |
+| Cancelled/Removed | `CANCELLED_TAG_NAME `| Deletion of the event from both the Notion Database and GCal. The database entry in Notion will be archived (assuming you have `ARCHIVE_CANCELLED_EVENTS` enabled) and the corresponding GCal event will be removed. |
 | Ignore Sync | `IGNORE_SYNC_TAG_NAME `| Makes it so that the script will ignore the event when synchronizing from Notion to GCal.  It will not try to create a new event in GCal corresponding to that database entry, and it will also not try to update a GCal event that matches the Notion entry with information present in the Notion database entry. |
 
 ***
