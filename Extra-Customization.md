@@ -7,7 +7,7 @@ TODO 😞
 </details>
 
 # Boolean Options
-These customization options can be either enabled or disabled (true/false).
+These customization options can be either enabled or disabled (true/false). They must be either set to `true` or `false`.
 
 ## ARCHIVE_CANCELLED_EVENTS 
 Default = true
@@ -30,6 +30,7 @@ Default = false
 Whenever or not a full sync should be done when pulling events from GCal. Should only really be used when events are missing. The sync token is discarded, and the GCal API will list as many events as it can when called, ignoring whenever or not those events have been updated or are new.
 
 # String Options
+These options are defined using strings! Remember to surround your entry using quotation marks! `"`
 ## Changing property/tag names.
 
 To change the property and tag names from the default ones used by the script, not only do you need to change them in Notion, but you also need to change the corresponding constant in the script. All of these constants are declared at the very start of the script and are in all caps. Make sure the strings you set to these constants match what you are using in the database!
