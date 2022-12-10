@@ -12,15 +12,15 @@ Set up your database with the following properties. You may add additional prope
 
 | [Default Property Name](#default-property-names)| Property Type | [Editability](#editability) | [Script Constant](#script-constants)  |
 | ---- | ---- | ---- | ----|
-| Name | Title | ✅ Editable | NAME_NOTION |
-| Date | Date | ✅ Editable | DATE_NOTION |
-| Tags | Multi-select | ✅ Editable | TAGS_NOTION |
-| Calendar | Select | ⚠️ Editable with Restrictions | CALENDAR_NAME_NOTION |
-| Location | Text | ✅ Editable | LOCATION_NOTION |
-| Description | Text | ✅ Editable | DESCRIPTION_NOTION |
-| Event ID | Text | 🚫 Do Not Edit | EVENT_ID_NOTION
-| Calendar ID | Select | 🚫 Do Not Edit | CALENDAR_ID_NOTION |
-| Last Sync | Date | 🚫 Do Not Edit | LAST_SYNC_NOTION |
+| Name | Title | ✅ Editable | `NAME_NOTION `|
+| Date | Date | ✅ Editable | `DATE_NOTION `|
+| Tags | Multi-select | ✅ Editable | `TAGS_NOTION `|
+| Calendar | Select | ⚠️ Editable with Restrictions | `CALENDAR_NAME_NOTION `|
+| Location | Text | ✅ Editable | `LOCATION_NOTION `|
+| Description | Text | ✅ Editable | `DESCRIPTION_NOTION `|
+| Event ID | Text | 🚫 Do Not Edit | `EVENT_ID_NOTION`
+| Calendar ID | Select | 🚫 Do Not Edit | `CALENDAR_ID_NOTION `|
+| Last Sync | Date | 🚫 Do Not Edit | `LAST_SYNC_NOTION `|
 
 <details>
 <summary> Alternative database table that may be easier to interpret. </summary>
@@ -57,8 +57,8 @@ These tags should be registered to the Tags multi-select property. You don't nee
 
 | Default Tag Name | [Script Constant](#script-constants) | Corresponding Feature |
 | --- | --- | --- |
-| Cancelled/Removed | CANCELLED_TAG_NAME | Deletion of the event from both the Notion Database and GCal. The database entry in Notion will be archived (assuming you have ARCHIVE_CANCELLED_EVENTS enabled) and the corresponding GCal event will be removed. |
-| Ignore Sync | IGNORE_SYNC_TAG_NAME | Makes it so that the script will ignore the event when synchronizing from Notion to GCal.  It will not try to create a new event in GCal corresponding to that database entry, and it will also not try to update a GCal event that matches the Notion entry with information present in the Notion database entry. |
+| Cancelled/Removed | `CANCELLED_TAG_NAME `| Deletion of the event from both the Notion Database and GCal. The database entry in Notion will be archived (assuming you have `ARCHIVE_CANCELLED_EVENTS `enabled) and the corresponding GCal event will be removed. |
+| Ignore Sync | `IGNORE_SYNC_TAG_NAME `| Makes it so that the script will ignore the event when synchronizing from Notion to GCal.  It will not try to create a new event in GCal corresponding to that database entry, and it will also not try to update a GCal event that matches the Notion entry with information present in the Notion database entry. |
 
 ***
 
