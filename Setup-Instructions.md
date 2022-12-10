@@ -79,7 +79,8 @@ Copy the contents of `main.js` and `calendarIds.js` from this Github repository 
 
 In the editor view which you should still be in currently, click the plus button next to **Services**. Then, in the popup, set the identifier field to ```Calendar``` or just search for the Google Calendar service. Then go ahead and click **add** on the popup and the calendar service should be added to the project.
 
-### Setting up your keys
+### Setting up your keys/script properties
+Now it's time to "tell" your script your Notion Integration key and what Notion Database the script should interface with!
 
 Go into your project settings within Apps Script by clicking the cogwheel icon on the left side of the screen.
 
