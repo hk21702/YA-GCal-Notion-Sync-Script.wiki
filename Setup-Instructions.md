@@ -4,7 +4,7 @@ Head to the Notion [integration site](https://www.notion.so/my-integrations) and
 
 ## Database
 
-Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can just embed the database as a view in your other pages if you would like, the root database just can't be inline. If you intend on modifying the names of properties, take note of the script constants [^1](#script-constants) that refer to the different properties. 
+Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can just embed the database as a view in your other pages if you would like, the root database just can't be inline. If you intend on modifying the names of properties, take note of the script constants<sup>[?](#script-constants)</sup> that refer to the different properties. 
 
 Set up your database with the following properties. You may add additional properties or reorder them, but the ones shown are required.
 
@@ -45,10 +45,15 @@ Script constants are just the constants in the script that correspond to each pr
 
 ### Connect with Integration
 Connect your database with the Notion Integration you set up earlier! On the top right corner of Notion, you should see a button labeled with three dots. Click on it, then **Add Connections** at the bottom of the popup. Search for the integration you made earlier and select it!
-### Tags
-If you'd like, add the tag `Cancelled/Removed` to _Tags_ such that you may delete events from Notion. The color does not matter. This can also be changed to a different name if as long as you modify the global variable in the main script.
+
+### Tags (Optional Step)
+There are a few tags you may wish to setup in order to have access to a number of features such as **deletion of events through Notion** and **ignoring specific Notion event entries when syncing.** They are not strictly necessary for the script to function correctly, but are nice to haves.
+<details>
+<summary> Optional tag features </summary>
+Tag `Cancelled/Removed` to _Tags_ such that you may delete events from Notion. The color does not matter. This can also be changed to a different name if as long as you modify the global variable in the main script.
 
 Also, add the tag `Ignore Sync` to _Tags_. This tag will make it such that that page will not sync to GCal, and events with a matching event ID will not be synced from GCal.
+</details>
 
 ## Google Apps Script Setup
 
@@ -98,5 +103,3 @@ To set up interval based triggers, set the **event source** to ```Time-driven```
 
 ### First Run
 Once you got to this point in the process, you should be all done with the setup! It is recommended that you manually trigger the script once though so you can give your script access to GCal. Go back to the main script by clicking the button on the left hand side that looks like ```< >``` labeled editor. Make sure that the script being shown is the big main one. Then, ensure that the drop down menu next to the Run and Debug buttons is set to ```main```. Then, you can click **Run** or **Debug** to run the script! On your first run, the script will ask you to give access to GCal. A popup should come up asking you to sign in, give access, and all that. Do as its told and allow the script to access GCal.
-
-[^1]: Script constants are
