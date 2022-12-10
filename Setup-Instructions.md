@@ -4,15 +4,13 @@ Head to the Notion [integration site](https://www.notion.so/my-integrations) and
 
 ## Database
 
-Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can just embed the database as a view in your other pages if you would like, the root database just can't be inline. If you intend on modifying the names of properties, take note of the script constants [^1] that refer to the different properties. 
+Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can just embed the database as a view in your other pages if you would like, the root database just can't be inline. If you intend on modifying the names of properties, take note of the script constants [^1](#script-constants) that refer to the different properties. 
 
 Set up your database with the following properties. You may add additional properties or reorder them, but the ones shown are required.
 
 ![Database Image](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/images/database.png?raw=true)
 
-[[l|#default-property-names]]
-
-|Default Property Name  | Property Type | Editability | Script Constant  |
+| [Default Property Name](#default-property-names)| Property Type | [Editability](#editability) | [Script Constant](#script-constants)  |
 | ---- | ---- | ---- | ----|
 | Name | Title | ✅ Editable | NAME_NOTION |
 | Date | Date | ✅ Editable | DATE_NOTION |
@@ -35,13 +33,15 @@ Set up your database with the following properties. You may add additional prope
 
 </details>
 
-#### [[Default Property Names|PN]]: 
+#### Default Property Names: 
 The listed property names are the default names. You may change them, but these modification needs to also be applied to the constants at the top of the script.
 
+#### Editability:
 **_Do not touch the values under Event ID, Calendar ID, or Last Sync._**
 Name, Date, Tags, Calendar, Description can all have its values be modified by the user. Do note that the script expects that the Calendar selected matches what is defined as the calendar name (The dictionary key, not the value) in the CalendarIds file.
 
-Script constants are just the constants in the script that correspond to each property. See the [extra customization page](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Extra-Customization) for more info.
+#### Script Constants:
+Script constants are just the constants in the script that correspond to each property. Don't worry about them if you do not plan on changing the default behavior or deviating from the default property names. See the [extra customization page](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Extra-Customization) for more info.
 
 ### Connect with Integration
 Connect your database with the Notion Integration you set up earlier! On the top right corner of Notion, you should see a button labeled with three dots. Click on it, then **Add Connections** at the bottom of the popup. Search for the integration you made earlier and select it!
