@@ -10,7 +10,7 @@ Set up your database with the following properties. You may add additional prope
 
 ![Database Image](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/images/database.png?raw=true)
 
-[[l|PN]]
+[[l|#default-property-names]]
 
 |Default Property Name  | Property Type | Editability | Script Constant  |
 | ---- | ---- | ---- | ----|
