@@ -21,10 +21,10 @@ const FULL_SYNC = false;
 const CANCELLED_TAG_NAME = "Cancelled/Removed";
 const IGNORE_SYNC_TAG_NAME = "Ignore Sync";
 ```
-If you're even just a little familiar with coding, then you should be able to modify these without much issue. If not, please read the formatting instructions below before continuing!
+If you're even just a little familiar with coding, then you should be able to modify these without much issue. If not, please read the formatting instructions and terminology guide below before continuing!
 
 <details>
-<summary> Formatting instructions </summary>
+<summary> Formatting instructions and terminology guide: </summary>
 
 TODO 😞 
 </details>
