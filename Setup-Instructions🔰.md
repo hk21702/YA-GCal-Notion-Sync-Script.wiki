@@ -4,7 +4,7 @@ Head to the Notion [integration site](https://www.notion.so/my-integrations) and
 
 ## Notion Database
 
-Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can still embed the database as a view in other pages, the root database just can't be inline. If you intend on deviating from the default property names and plan to modify them, take note of the script constants<sup>[?](#script-constants)</sup> that refer to the different properties. 
+Use a full-page database, not an inline one. The Notion API seems to dislike inline databases. You can still embed the database as a view in other pages, the root database just can't be inline. If you intend on deviating from the default property names and plan to modify them, take note of the script constants<sup>[?](#script-constants)</sup> that refer to the different properties. 
 
 Set up your database with the following properties. You may add additional properties or reorder them, but the ones shown in the table below are required.
 
