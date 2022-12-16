@@ -89,7 +89,11 @@ For the corresponding constants for tag names, see the [tags reference table](ht
 These options are defined using integer values.
 
 ## RELATIVE_MAX_DAY
-Default = 1825 (5 years)
+Default = 1825
+
+This constant determines the restriction for how many **days** into the **future** the script will fetch events from GCal for. Note that due to GCAL API limitations, _changes to this value has no effect until a full sync operation is performed_. See the FAQ for information on how to execute a full sync. Also note that _the date restriction is not a shifting one_. The actual date used for the max date restriction is calculated during the full sync using the date at the time of that full sync, and the value of this constant at the time of execution.
 
 ## RELATIVE_MIN_DAY 
 Default = 30
+
+This constant determines the restriction for how many **days** into the **past** the script will fetch events from GCal for. Note that due to GCAL API limitations, _changes to this value has no effect until a full sync operation is performed_. See the FAQ for information on how to execute a full sync. Also note that _the date restriction is not a shifting one_. The actual date used for the min date restriction is calculated during the full sync using the date at the time of that full sync, and the value of this constant at the time of execution.
