@@ -37,13 +37,13 @@ Set up your database with the following properties. You may add additional prope
 The listed property names are the default names. You may change them, but these modifications need to also be applied to the constants<sup>[?](#script-constants)</sup> at the top of the script. See the following [wiki page](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Extra-Customization#changing-propertytag-names) for more info on how to do this.
 
 #### Editability:
-**_Do not edit the values for Event ID, Calendar ID, or Last Sync. _** These properties are used by the script to save vital information. You may hide these properties in the database view.
+🚫 **_Do not edit the values for Event ID, Calendar ID, or Last Sync._** These properties are used by the script to save vital information. You may hide these properties in the database view.
 
-The user can modify Name, Date, and Description property values freely.
+✅ The user can modify Name, Date, and Description property values freely.
 
-For the Tags property, the only restriction is that the user should be careful with the names of tags. Some tag names are reserved to trigger special functionality with the script such as deletion of the event. Accidently using a reserved tag name while not intending to use the feature associated with that tag can result in unexpected behavior. See the tags setup section for more details.
+⚠️ For the Tags property, the only restriction is that the user should be careful with the names of tags. Some tag names are reserved to trigger special functionality with the script such as deletion of the event. Accidently using a reserved tag name while not intending to use the feature associated with that tag can result in unexpected behavior. See the tags setup section for more details.
 
-For the Calendar property, the user may modify the property, but they must make sure that the Calendar selected matches what is defined in the CalendarIds file. The script expects that the Calendar selected matches what is defined as the calendar name (The dictionary key, not the value) in the CalendarIds file.
+⚠️ For the Calendar property, the user may modify the property, but they must make sure that the Calendar selected matches what is defined in the CalendarIds file. The script expects that the Calendar selected matches what is defined as the calendar name (The dictionary key, not the value) in the CalendarIds file.
 
 #### Script Constants:
 The script constants entry of the table is just a reference for the name of the constants defined at the top of the script<sup>[?](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/76d292691a727c4a4d698dc30358f6f1ff508fd7/main.js#L1-L18)</sup> that correspond to each property/tag. Don't worry about them if you do not plan on changing the default behavior or deviating from the default property/tag names. See the [extra customization page](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Extra-Customization) for more info.
@@ -83,6 +83,8 @@ Copy the contents of `main.js` and `calendarIds.js` from this GitHub repository 
 ### Adding the Calendar Service
 
 In the editor view which you should still be in currently, click the plus button next to **Services**. Then, in the popup, set the identifier field to ```Calendar``` or just search for the Google Calendar API service. Then go ahead and click **add** on the popup and the calendar service should be added to the project.
+
+![Adding the Calendar Service](https://user-images.githubusercontent.com/28567881/208050456-a6358a0a-f7c4-43cc-8879-e1c099e177be.png)
 
 ### Setting up your keys/script properties
 Now it's time to "tell" your script your Notion Integration key and what Notion Database the script should interface with!
