@@ -14,7 +14,7 @@ Set up your database with the following properties. You may add additional prope
 | ---- | ---- | ---- | ----|
 | Name | Title | ✅ Editable | `NAME_NOTION `|
 | Date | Date | ✅ Editable | `DATE_NOTION `|
-| Tags | Multi-select | ✅ Editable | `TAGS_NOTION `|
+| Tags | Multi-select | ⚠️ Editable with Restrictions | `TAGS_NOTION `|
 | Calendar | Select | ⚠️ Editable with Restrictions | `CALENDAR_NAME_NOTION `|
 | Location | Text | ✅ Editable | `LOCATION_NOTION `|
 | Description | Text | ✅ Editable | `DESCRIPTION_NOTION `|
@@ -28,7 +28,7 @@ Set up your database with the following properties. You may add additional prope
 |Default Property Name| Name | Date | Tags         | Calendar | Location |Description | Event ID | Calendar ID | Last Sync |
 |----- | ----- | ---- | ------------ | -------- | ----------- |----------- | -------- | ----------- | --------- |
 |Property Type| Title | Date | Multi-select | Select   | Text |Text        | Text     | Select      | Date      |
-|Editability| ✅ Editable | ✅ Editable | ✅ Editable | ⚠️ Editable with Restrictions | ✅ Editable| ✅ Editable | 🚫 Do Not Edit | 🚫 Do Not Edit | 🚫 Do Not Edit |
+|Editability| ✅ Editable | ✅ Editable | ⚠️ Editable with Restrictions | ⚠️ Editable with Restrictions | ✅ Editable| ✅ Editable | 🚫 Do Not Edit | 🚫 Do Not Edit | 🚫 Do Not Edit |
 |Script Constant| `NAME_NOTION`| `DATE_NOTION`| `TAGS_NOTION`| `CALENDAR_NAME_NOTION`| `LOCATION_NOTION`| `DESCRIPTION_NOTION`| `EVENT_ID_NOTION`| `CALENDAR_ID_NOTION`| `LAST_SYNC_NOTION`|
 
 </details>
@@ -37,14 +37,19 @@ Set up your database with the following properties. You may add additional prope
 The listed property names are the default names. You may change them, but these modifications need to also be applied to the constants<sup>[?](#script-constants)</sup> at the top of the script. See the following [wiki page](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Extra-Customization#changing-propertytag-names) for more info on how to do this.
 
 #### Editability:
-**_Do not touch the values under Event ID, Calendar ID, or Last Sync._**
-Name, Date, Tags, Calendar, Description can all have its values be modified by the user. Do note that the script expects that the Calendar selected matches what is defined as the calendar name (The dictionary key, not the value) in the CalendarIds file.
+**_Do not edit the values for Event ID, Calendar ID, or Last Sync. _** These properties are used by the script to save vital information. You may hide these properties in the database view.
+
+The user can modify Name, Date, and Description property values freely.
+
+For the Tags property, the only restriction is that the user should be careful with the names of tags. Some tag names are reserved to trigger special functionality with the script such as deletion of the event. Accidently using a reserved tag name while not intending to use the feature associated with that tag can result in unexpected behavior. See the tags setup section for more details.
+
+For the Calendar property, the user may modify the property, but they must make sure that the Calendar selected matches what is defined in the CalendarIds file. The script expects that the Calendar selected matches what is defined as the calendar name (The dictionary key, not the value) in the CalendarIds file.
 
 #### Script Constants:
 The script constants entry of the table is just a reference for the name of the constants defined at the top of the script<sup>[?](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/76d292691a727c4a4d698dc30358f6f1ff508fd7/main.js#L1-L18)</sup> that correspond to each property/tag. Don't worry about them if you do not plan on changing the default behavior or deviating from the default property/tag names. See the [extra customization page](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Extra-Customization) for more info.
 
 ### Tags (Recommended but Optional Step)
-There are a few tags you may wish to setup in order to have access to a number of features such as **deletion of events through Notion** and **ignoring specific Notion event entries when syncing.** They are not strictly necessary for the script to function correctly, but are nice to haves. Do note that if you do not wish to use some or any of these tag features **DO NOT USE THE RESERVED TAG NAMES**. You may have some nasty unexpected behavior if you accidentally use a tag with a reserved name.
+There are a few tags you may wish to set up to have access to several features such as **deletion of events through Notion** and **ignoring specific Notion event entries when synchronizing. **They are not strictly necessary for the script to function correctly but are nice to have. Do note that if you do not wish to use some or any of these tag features **DO NOT USE THE RESERVED TAG NAMES**. You may have some nasty unexpected behavior if you accidentally use a tag with a reserved name.
 <details>
 <summary> Optional tag features </summary>
 
@@ -73,11 +78,11 @@ Go to [Google Apps Scripts](https://script.google.com/home/start) and create a n
 
 ### Scripts
 
-Copy the contents of `main.js` and `calendarIds.js` from this Github repository into separate files within your project. Naming your file is not required but is recommended!
+Copy the contents of `main.js` and `calendarIds.js` from this GitHub repository into separate files within your project. Naming your file is not required but is recommended!
 
 ### Adding the Calendar Service
 
-In the editor view which you should still be in currently, click the plus button next to **Services**. Then, in the popup, set the identifier field to ```Calendar``` or just search for the Google Calendar service. Then go ahead and click **add** on the popup and the calendar service should be added to the project.
+In the editor view which you should still be in currently, click the plus button next to **Services**. Then, in the popup, set the identifier field to ```Calendar``` or just search for the Google Calendar API service. Then go ahead and click **add** on the popup and the calendar service should be added to the project.
 
 ### Setting up your keys/script properties
 Now it's time to "tell" your script your Notion Integration key and what Notion Database the script should interface with!
