@@ -1,4 +1,4 @@
-## Notion API/Integration Setup
+## Notion API/Integration Setup ❕
 
 Head to the Notion [integration site](https://www.notion.so/my-integrations) and create a new integration. You may name it whatever you'd like, just make sure that you select the correct associated workspace and give the integration full content capabilities. Comment capabilities are not required. Afterwards, you can simply submit. Keep your integration as an internal integration. Save your internal integration token for use later in the setup process. For your own security and safety, make sure you do not share this token with others! 
 
@@ -76,17 +76,17 @@ Connect your database with the Notion Integration you set up earlier! On the top
 
 Go to [Google Apps Scripts](https://script.google.com/home/start) and create a new project.
 
-### Scripts
+### Scripts 📄 
 
 Copy the contents of `main.js` and `calendarIds.js` from this GitHub repository into separate files within your project. Naming your file is not required but is recommended!
 
-### Adding the Calendar Service
+### Adding the Calendar Service 
 
 In the editor view which you should still be in currently, click the plus button next to **Services**. Then, in the popup, set the identifier field to ```Calendar``` or just search for the Google Calendar API service. Then go ahead and click **add** on the popup and the calendar service should be added to the project.
 
 ![Adding the Calendar Service](https://user-images.githubusercontent.com/28567881/208050456-a6358a0a-f7c4-43cc-8879-e1c099e177be.png)
 
-### Setting up your keys/script properties
+### Setting up your keys/script properties 🔑 
 Now it's time to "tell" your script your Notion Integration key and what Notion Database the script should interface with!
 
 Go into your project settings within Apps Script by clicking the cogwheel icon on the left side of the screen.
@@ -103,13 +103,13 @@ Your end-result should look something like this.
 
 ![Script Keys Image](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/images/script_keys.png?raw=true)
 
-#### Adding Calendars
+#### Adding Calendars 📆 
 
 By default, the script will only sync with your primary google calendar. If you wish to add more, or ignore the primary calendar, you will need to modify the calendarIds.js file. You will need to add the calendar's ID as well as an arbitrary name you want to call it. Note that the name you assign to a given calendar ID must be unique!
 
 You can find your calendar ID by going to your calendar's settings and going to the *Integrate Calendar* section. The ID is the one labeled *Calendar ID* and will look something like ```abcdefg1234@group.calendar.google.com```. Note that this process shouldn't be required for your primary calendar. By default, the calendarIds.js file is already set up to handle that by using the primary keyword.
 
-### Triggers
+### Triggers ⏰ 
 
 Triggers is an Apps Script feature that allows for the script to be ran automatically based on a variety of events. Triggers can be set to activate at a certain time, every x amount of time, whenever your Google Calendar is updated, and more!
 
@@ -124,5 +124,5 @@ To set up interval-based triggers, set the **event source** to ```Time-driven```
 ![Interval Trigger Setup](https://user-images.githubusercontent.com/28567881/208050908-a373c71b-a6b8-463d-819b-7c3d34f78b4c.png)
 
 
-### First Run
+### First Run ⚡ 
 Once you get to this point in the process, you should be all done with the setup! It is recommended that you manually trigger the script once though so you can give your script access to GCal. Go back to the main script by clicking the button on the left hand side that looks like ```< >``` labeled editor. Make sure that the script being shown is the big main one. Then, ensure that the drop down menu next to the Run and Debug buttons is set to ```main```. Then, you can click **Run** or **Debug** to run the script! On your first run, the script will ask you to give access to GCal. A popup should come up asking you to sign in, give access, and all that. Do as it's told and allow the script to access GCal.
