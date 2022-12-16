@@ -76,9 +76,14 @@ Connect your database with the Notion Integration you set up earlier! On the top
 
 Go to [Google Apps Scripts](https://script.google.com/home/start) and create a new project.
 
-### Scripts 📄 
+### Adding the Scripts 📄 
 
-Copy the contents of `main.js` and `calendarIds.js` from this GitHub repository into separate files within your project. Naming your file is not required but is recommended!
+<img align="right" src="https://user-images.githubusercontent.com/28567881/208054464-c23cd89a-8671-4bc4-ae3e-c7126f3e2311.png" alt="Adding Scripts">
+
+Once you've opened your new project, you should be on the editor page. If not, go to the editor page by clicking the button on the left-hand side that looks like ```< >``` labeled editor. You should notice that you are in a new file named `Code.gs`. Copy the contents of [`main.js`](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/cd01b199bab951bf8c0c8c9ba66f04eac790d135/main.js) from this GitHub repository into this file, replacing everything already in it. If you'd like, you can rename this file by hovering over the file name, clicking the three dots that appear, and then `Rename`. Naming the files is not required but is recommended!
+
+
+Next, create a new script in your project. Click the big plus sign next to `Files` and then script. You can name this file whatever you'd like but the wiki will refer to this file as `calendarIds`. Copy the contents of the [`calendarIds`](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/cd01b199bab951bf8c0c8c9ba66f04eac790d135/calendarIds.js) from this GitHub repository into that newly created file in your project, replacing everything.
 
 ### Adding the Calendar Service 
 
@@ -87,6 +92,9 @@ In the editor view which you should still be in currently, click the plus button
 ![Adding the Calendar Service](https://user-images.githubusercontent.com/28567881/208050456-a6358a0a-f7c4-43cc-8879-e1c099e177be.png)
 
 ### Setting up your keys/script properties 🔑 
+
+<img align="right" src="https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/images/script_keys.png?raw=true" alt="Scripts Key Image">
+
 Now it's time to "tell" your script your Notion Integration key and what Notion Database the script should interface with!
 
 Go into your project settings within Apps Script by clicking the cogwheel icon on the left side of the screen.
@@ -95,13 +103,9 @@ At the bottom, you will see a Script Properties section with the button **Edit s
 
 Now to set up the database ID. Set one of the **Property** fields to `DATABASE_ID` and set its corresponding **Value** to the **LINK/URL** of the database that you wish to use. There is no need to extract the database ID itself from the link.
 
-Next we'll add the Notion integration token. Set the **Property** field to `NOTION_TOKEN`. Set its corresponding **_Value_** to the Notion Internal Integration Token we got from earlier. If you have multiple integrations for some reason, this must be the integration you shared the database with.
+Next, we'll add the Notion integration token. Set the **Property** field to `NOTION_TOKEN`. Set its corresponding **_Value_** to the Notion Internal Integration Token we got from earlier. If you have multiple integrations for some reason, this must be the integration you shared the database with.
 
 Click the **Save script properties** button once you're all done to save!
-
-Your end-result should look something like this.
-
-![Script Keys Image](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/images/script_keys.png?raw=true)
 
 #### Adding Calendars 📆 
 
@@ -110,6 +114,8 @@ By default, the script will only sync with your primary google calendar. If you 
 You can find your calendar ID by going to your calendar's settings and going to the *Integrate Calendar* section. The ID is the one labeled *Calendar ID* and will look something like ```abcdefg1234@group.calendar.google.com```. Note that this process shouldn't be required for your primary calendar. By default, the calendarIds.js file is already set up to handle that by using the primary keyword.
 
 ### Triggers ⏰ 
+
+<img align="right" src="https://user-images.githubusercontent.com/28567881/208050908-a373c71b-a6b8-463d-819b-7c3d34f78b4c.png" alt="Interval Triggers Setup">
 
 Triggers is an Apps Script feature that allows for the script to be ran automatically based on a variety of events. Triggers can be set to activate at a certain time, every x amount of time, whenever your Google Calendar is updated, and more!
 
@@ -121,8 +127,14 @@ To set up the calendar update trigger, set the **event source** to be ```From ca
 
 To set up interval-based triggers, set the **event source** to ```Time-driven```. Pick anything you'd like for the type of time based trigger and the interval though a good balance between avoiding getting rate-limited and having timely updates is 15 or 30 minutes.
 
-![Interval Trigger Setup](https://user-images.githubusercontent.com/28567881/208050908-a373c71b-a6b8-463d-819b-7c3d34f78b4c.png)
+For any trigger you can set the failure notification setting to be whatever you'd like it to be. It is just the frequency at which Google will email you if a trigger execution of the script failed. You can even set up multiple failure notification settings for a trigger by clicking the plus sign. It is best to not have the notification be set to immediate or be too frequent. In a failure scenario where you can't really do anything but wait such as if the Notion servers go down, you might end up getting spammed with email notifications about your trigger failing.
 
+***
 
 ### First Run ⚡ 
-Once you get to this point in the process, you should be all done with the setup! It is recommended that you manually trigger the script once though so you can give your script access to GCal. Go back to the main script by clicking the button on the left hand side that looks like ```< >``` labeled editor. Make sure that the script being shown is the big main one. Then, ensure that the drop down menu next to the Run and Debug buttons is set to ```main```. Then, you can click **Run** or **Debug** to run the script! On your first run, the script will ask you to give access to GCal. A popup should come up asking you to sign in, give access, and all that. Do as told and allow the script to access GCal.
+Once you get to this point in the process, you should be all done with the setup! It is recommended that you manually trigger the script once though so you can give your script access to GCal. Go back to the main script by clicking the button on the left-hand side that looks like ```< >``` labeled editor. Then make sure that the script being shown is the big main one. Select your main script on the left side of the editor if you are not on it already. Then, ensure that the drop down menu next to the Run and Debug buttons is set to ```main```. Then, you can click **Run** or **Debug** to run the script! 
+
+![image](https://user-images.githubusercontent.com/28567881/208058455-1b7f3b90-8496-48b9-bedd-13402af4ed8d.png)
+
+
+On your first run, the script will ask you to give access to GCal. A popup should come up asking you to sign in, give access, and all that. Do as told and allow the script to access GCal.
