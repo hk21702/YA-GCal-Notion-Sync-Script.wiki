@@ -2,7 +2,7 @@
 
 Head to the Notion [integration site](https://www.notion.so/my-integrations) and create a new integration. You may name it whatever you'd like, just make sure that you select the correct associated workspace and give the integration full content capabilities. Comment capabilities are not required. Afterwards, you can simply submit. Keep your integration as an internal integration. Save your internal integration token for use later in the setup process. For your own security and safety, make sure you do not share this token with others! 
 
-## Database
+## Notion Database
 
 Use a full-page database. Not an inline one. The Notion API seems to dislike inline databases. You can still embed the database as a view in other pages, the root database just can't be inline. If you intend on deviating from the default property names and plan to modify them, take note of the script constants<sup>[?](#script-constants)</sup> that refer to the different properties. 
 
