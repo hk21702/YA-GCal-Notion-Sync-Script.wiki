@@ -48,7 +48,7 @@ The listed property names are the default names. You may change them, but these 
 #### Script Constants:
 The script constants entry of the table is just a reference for the name of the constants defined at the top of the script<sup>[?](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/76d292691a727c4a4d698dc30358f6f1ff508fd7/main.js#L1-L18)</sup> that correspond to each property/tag. Don't worry about them if you do not plan on changing the default behavior or deviating from the default property/tag names. See the [extra customization page](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Extra-Customization) for more info.
 
-### Tags (Recommended but Optional Step)
+### Tags (Recommended but Optional Step) 🏷️ 
 There are a few tags you may wish to set up to have access to several features such as **deletion of events through Notion** and **ignoring specific Notion event entries when synchronizing. **They are not strictly necessary for the script to function correctly but are nice to have. Do note that if you do not wish to use some or any of these tag features **DO NOT USE THE RESERVED TAG NAMES**. You may have some nasty unexpected behavior if you accidentally use a tag with a reserved name.
 <details>
 <summary> Optional tag features </summary>
