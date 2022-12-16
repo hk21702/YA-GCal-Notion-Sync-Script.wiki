@@ -6,9 +6,11 @@ Yet another script to synchronize events between Google Calendar and a Notion da
 
 - Google App Script based
   - Script hosted by Google
+    - Operating System Agnostic
+    - Nothing to download or install
   - Trigger the scripts automatically with triggers
     - Time Intervals
-    - GCal Updates
+    - Google Calendar Updates
   - Logs that are saved and can be looked at later
 - Sync both from Google Calendar, and from Notion
   - Creation
@@ -21,3 +23,4 @@ Yet another script to synchronize events between Google Calendar and a Notion da
 - Flexible property names
   - Can be modified easily in the code
 - Support for all day events, multi day events and scheduled events
+- Support for location synchronization
