@@ -26,7 +26,23 @@ If you're even just a little familiar with coding, then you should be able to mo
 <details>
 <summary> Formatting instructions and terminology guide: </summary>
 
-TODO 😞 
+#### What is a constant?
+
+A constant in this context is simply a type of variable that won't be modified during runtime execution. Technically the constants that we care about for these customization options are specifically global constants which just means the entire script can access them. Realistically you just need to understand that the constants we are referring to are just a special kind of variable. A variable being something that we can assign a value to, like how you might say x is a variable with the value 1 with x = 1.
+
+##### What's the formatting for a constant?
+
+This script uses the Google Apps Script platform/language which is based on JavaScript so if you're familiar with that, note that Google Apps Script syntax is very much like JavaScript's! In Google Apps Script, the platform/language that this script uses, a constant syntax will look something like: ```const NAME_NOTION = "Name";```. Notice the `const` keyword at the very start denoting that this variable named `NAME_NOTION` is a constant, with a value of `"Name"`. Since this is a constant, the script can read the value of the variable with the name `NAME_NOTION`, but it will not be able to overwrite its value later. Furthermore, notice the semicolon (`;`) at the end of the line! The semicolon denotes the end of a statement. Note that this does imply that statements can be multiple lines in case the author wishes to format it as such, but with the correct semicolon placement, the logical meaning of that statement is the same if it is spread out between multiple lines or exists on a single line.
+
+tl;dr: `const VARIABLE_NAME = VALUE;`
+
+#### What's a Boolean option?
+
+Boolean options only have two valid values. Either `true` or `false`. When you set a constant to a variable, do not put anything around the word true or false.
+
+#### What's a String option?
+
+String options can be set to have a value of any sequence of characters. Do note that you need to surround your sequence of characters with quotation marks when you assign it to a variable, even if you do not have any empty spaces in your String.
 </details>
 
 ***
