@@ -41,6 +41,8 @@ A different workaround is to restrict the timeframe that the script will fetch e
 
 By default, per calendar, the script will grab all events, from 30 days prior to the last full sync, to 5 years from the last full sync. Recurring events seems to be limited up to 30 reptations. These settings can be tinkered with in the script, but be warned, there are hard limits set by the GCal API! If you have too many events to be synchronized, you may run into an execution timeout error, where the script doesn't get to finish before Google Apps script decides to give up on it.
 
+See the extra customization page for instructions on how to modify these settings.
+
 ## Full day GCal events show up as two-day events in Notion!
 
 This is a known thing relating to time zones being funky in Google apps script. Some people had success in fixing it by changing their project to a different "timezone" that has the same GMT offset such that the actual time doesn't really change in reality. You can do this in the project settings using their dropdown. More specific options become available by enabling `Show "appsscript.json" manifest file in editor` in the settings, and then changing the `timeZone` field of `appscript.json` using the editor. Time zones that seem to work include but are not limited to `America/New_York` and `Etc/GMT+1`.
