@@ -34,7 +34,7 @@ Set up your database with the following properties. You may add additional prope
 </details>
 
 #### Default Property Names: 
-The listed property names are the default names. You may change them, but these modifications need to also be applied to the constants<sup>[?](#script-constants)</sup> at the top of the script. See the following [wiki page](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Extra-Customization#changing-propertytag-names) for more info on how to do this.
+The listed property names are the default names. You may change them, but these modifications need to also be applied to the constants<sup>[?](#script-constants)</sup> at the top of the script. See the [extra customization wiki page](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Extra-Customization#changing-propertytag-names) for more info on how to do this.
 
 #### Editability:
 🚫 **_Do not edit the values for Event ID, Calendar ID, or Last Sync._** These properties are used by the script to save vital information. You may hide these properties in the database view.
