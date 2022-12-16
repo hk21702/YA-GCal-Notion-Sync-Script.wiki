@@ -1,8 +1,7 @@
-# Yet Another Two-Way Notion-Google Calendar Sync Script
+# Yet Another Two-Way Notion-Google Calendar Sync Script - YATWNGCSS
 
-A script to sync events between Google calendar and a Notion database.
+Yet another script to synchronize events between Google Calendar and a Notion database.
 
-[^1]: Test! 
 ## Features!
 
 - Google App Script based
