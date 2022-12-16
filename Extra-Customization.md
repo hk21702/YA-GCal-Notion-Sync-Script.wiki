@@ -82,3 +82,12 @@ To change the property and tag names from the default ones used by the script, n
 For the corresponding constants for property names see the [database properties reference table](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Setup-Instructions#database) on the setup page.
 
 For the corresponding constants for tag names, see the [tags reference table](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Setup-Instructions#tags-recommended-but-optional-step) on the setup page.
+
+***
+
+# Integer Options
+These options are defined using integer values.
+
+## RELATIVE_MAX_DAY
+
+## RELATIVE_MIN_DAY 
