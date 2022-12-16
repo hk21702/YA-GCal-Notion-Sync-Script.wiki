@@ -35,7 +35,7 @@ You may have too many events that are being synchronized such that Google Apps s
 
 There are a few things you can try doing. Firstly, try synchronizing only one calendar at a time from GCal to Notion. Add calendars one at a time to the calendar dictionary. Unfortunately, this only really works if your events are spread out between calendars. Split events up into more calendars. The first full sync will be the most painful as afterwards, the script only takes into consideration events that have been updated or have been created since the last run.
 
-A different workaround is to restrict the timeframe that the script will fetch events from your GCal calendar. Find the line `options.timeMax = getRelativeDate(365, 0).toISOString();` and uncomment it. By default, it will set the max date to 365 days in the future, relative to the current date. You can change this however you'd like. Unfortunately, by limitation of the GCal API, this timeframe can only be set in full_sync mode. It cannot be modified in non full_sync mode, and the timeframe is not a shifting timeframe, meaning the max date does not shift forward as time passes.
+A different workaround is to restrict the timeframe that the script will fetch events from your GCal calendar. See the `RELATIVE_MAX_DAY` option on the [extra customization page](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/wiki/Extra-Customization#relative_max_day) for more info.  Unfortunately, by limitation of the GCal API, this timeframe can only be set in full_sync mode. It cannot be modified in non full_sync mode, and the timeframe is not a shifting timeframe, meaning the max date does not shift forward as time passes.
 
 ## How many events will the script pull?
 
