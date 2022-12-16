@@ -1,7 +1,23 @@
 # FAQ
+## Full Sync
+
+By default, the script is smart and will use a page token to improve the efficiency of pulling events from GCal, such that it won't pull events that it doesn't need to. However, if the page token is invalid such as during initial setup (since one has never been generated) or if the user forces a full sync, the script will instead ask the GCal API for all the events that fit the parameters, regardless of if the event is new or has been recently updated. Due to the script now needing to parse through a much larger number of events than when compared to normal operation, full sync operations are prone to execution timeout errors.
+
+Typically, a user may wish to manually trigger a full sync for troubleshooting, or to reset and update the max and min event fetch dates.
+
+Note that when a full sync is triggered, the previous page token is discarded. Furthermore, the max and min event fetch dates are updated. The origin of the relative dates will be reset to the execution time. The constants `RELATIVE_MAX_DAYS` and `RELATIVE_MIN_DAYS` will also be fetched and utilized (they are not relevant during normal operation). 
+
+Note that if the user manually triggers a full sync, synchronization operations in the direction of Notion to GCal are not done to ensure that the script has as much execution time as possible to perform the full sync.
+
+### Triggering a Full Sync
+To manually trigger a full sync, go to the top bar of the Google Apps Script project editor. Select `fullSync` in the drop-down menu, next to the `Debug` button. Afterwards, either click the `Run` or `Debug` button to run or debug the full sync execution.
+ 
+![image](https://user-images.githubusercontent.com/28567881/208044856-854d4910-1c0e-4e3f-98ae-bb5cf793bb4b.png)
+
+
 ## Why do all my events show up on the Notion calendar on the same day?
 
-Make sure that you Notion calendar is showing by Date, not sync date! Sync date is an internal property used by the script that you mostly do not care about and should just leave a lone. The date property you probably want to use for your calendar is ```Date```.
+Make sure that your Notion calendar is showing by Date, not sync date! Sync date is an internal property used by the script that you mostly do not care about and should just leave it alone. The date property you want to use for your calendar is ```Date```.
 
 ## No events show up but there is no error message in the console.
 
@@ -11,19 +27,19 @@ Try doing a full sync. Set the constant `FULL_SYNC` to `true` and then manually 
 
 This is usually harmless. Most of the time it is caused by a weird quirk in GCal and its sync token and deleted/cancelled events. Typically using the GCal sync token means that the GCal API will only list new events and event updates that it thinks it hasn't ever told the script before in previous runs. However, for some reason, the API sometimes will return deleted events for multiple runs. Since the page most likely has been archived on the first time the cancellation showed up, the script won't be able to find the event and thus will just ignore it.
 
-Other times, the event was just created and then deleted before the script had a chance to sync. For instance, on the first run or a full sync, the API will list events that were deleted before, but these events may have never been pushed to the Notion database in the first place. This situation is also harmless.
+Other times, the event was just created and then deleted before the script had a chance to synchronize. For instance, on the first run or a full sync, the API will list events that were deleted before, but these events may have never been pushed to the Notion database in the first place. This situation is also harmless.
 
 ## I got an execution timeout error!
 
-You may have too many events that are being synced such that Google Apps script hit its limit and decided to stop running the script. Unfortunately, there isn't much a lot that can be done about this.
+You may have too many events that are being synchronized such that Google Apps script hit its limit and decided to stop running the script. Unfortunately, there isn't much that can be done about this.
 
-There are a few things you can try doing. Firstly, try syncing only one calendar at a time from GCal to Notion. Keep full_sync false and add calendars one at a time to the calendar dictionary. Unfortunately, this only really works if your events are spread out between calendars. Maybe split events up into more calendars. The first full sync will be the most painful as afterwards, the script only takes into consideration events that have been updated or have been created since the last run.
+There are a few things you can try doing. Firstly, try synchronizing only one calendar at a time from GCal to Notion. Add calendars one at a time to the calendar dictionary. Unfortunately, this only really works if your events are spread out between calendars. Split events up into more calendars. The first full sync will be the most painful as afterwards, the script only takes into consideration events that have been updated or have been created since the last run.
 
 A different workaround is to restrict the timeframe that the script will fetch events from your GCal calendar. Find the line `options.timeMax = getRelativeDate(365, 0).toISOString();` and uncomment it. By default, it will set the max date to 365 days in the future, relative to the current date. You can change this however you'd like. Unfortunately, by limitation of the GCal API, this timeframe can only be set in full_sync mode. It cannot be modified in non full_sync mode, and the timeframe is not a shifting timeframe, meaning the max date does not shift forward as time passes.
 
 ## How many events will the script pull?
 
-By default, per calendar, the script will grab all events, starting from 30 days prior to the current date. Recurring events seem to be limited up to 30 reptations. These settings can be tinkered with in the script, but be warned, there are hard limits set by the GCal API! If you have too many events to be synced, you may run into an execution runtime error, where the script doesn't get to finish before Google Apps script decides to give up on it.
+By default, per calendar, the script will grab all events, from 30 days prior to the last full sync, to 5 years from the last full sync. Recurring events seems to be limited up to 30 reptations. These settings can be tinkered with in the script, but be warned, there are hard limits set by the GCal API! If you have too many events to be synchronized, you may run into an execution timeout error, where the script doesn't get to finish before Google Apps script decides to give up on it.
 
 ## Full day GCal events show up as two-day events in Notion!
 
