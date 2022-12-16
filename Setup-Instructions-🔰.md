@@ -138,3 +138,6 @@ Once you get to this point in the process, you should be all done with the setup
 
 
 On your first run, the script will ask you to give access to GCal. A popup should come up asking you to sign in, give access, and all that. Do as told and allow the script to access GCal.
+
+## All Done! 🌸
+Congratulations! The script setup is complete. If you run into any issues, please first check out the FAQ and Common Errors section of the wiki before creating an issue, but don't hesitate to open an issue if you do have any trouble. If you're adventurous, check out some of the extra customization options. Star and watch the repository and look out for any updates to the script that may include bug fixes or additional features.
