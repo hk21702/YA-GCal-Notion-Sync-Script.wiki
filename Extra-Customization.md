@@ -89,5 +89,7 @@ For the corresponding constants for tag names, see the [tags reference table](ht
 These options are defined using integer values.
 
 ## RELATIVE_MAX_DAY
+Default = 1825 (5 years)
 
 ## RELATIVE_MIN_DAY 
+Default = 30
