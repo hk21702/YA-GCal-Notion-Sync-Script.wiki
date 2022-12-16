@@ -65,8 +65,10 @@ Default = `true`
 
 Whenever or not events recently synchronized from Notion to GCal should be synchronized back from GCal to Notion in the same script instance. Note that disabling this option can cause duplicate pages in Notion!
 
-## FULL_SYNC
+## ~~FULL_SYNC~~ - Deprecated
 Default = `false`
+
+**This option is deprecated.** For instructions on triggering a full sync, see the FAQ.
 
 Whether or not a full sync should be done when pulling events from GCal. Should only really be used when events are missing. The sync token is discarded, and the GCal API will list as many events as it can when called, ignoring whenever or not those events have been updated or are new.
 
