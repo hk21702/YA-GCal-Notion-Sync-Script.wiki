@@ -80,10 +80,10 @@ Go to [Google Apps Scripts](https://script.google.com/home/start) and create a n
 
 <img align="right" src="https://user-images.githubusercontent.com/28567881/208054464-c23cd89a-8671-4bc4-ae3e-c7126f3e2311.png" alt="Adding Scripts">
 
-Once you've opened your new project, you should be on the editor page. If not, go to the editor page by clicking the button on the left-hand side that looks like ```< >``` labeled editor. You should notice that you are in a new file named `Code.gs`. Copy the contents of [`main.js`](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/cd01b199bab951bf8c0c8c9ba66f04eac790d135/main.js) from this GitHub repository into this file, replacing everything already in it. If you'd like, you can rename this file by hovering over the file name, clicking the three dots that appear, and then `Rename`. Naming the files is not required but is recommended!
+Once you've opened your new project, you should be on the editor page. If not, go to the editor page by clicking the button on the left-hand side that looks like ```< >``` labeled editor. You should notice that you are in a new file named `Code.gs`. Copy the contents of [`main.js`](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/main.js) from this GitHub repository into this file, replacing everything already in it. If you'd like, you can rename this file by hovering over the file name, clicking the three dots that appear, and then `Rename`. Naming the files is not required but is recommended!
 
 
-Next, create a new script in your project. Click the big plus sign next to `Files` and then script. You can name this file whatever you'd like but the wiki will refer to this file as `calendarIds`. Copy the contents of the [`calendarIds`](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/cd01b199bab951bf8c0c8c9ba66f04eac790d135/calendarIds.js) from this GitHub repository into that newly created file in your project, replacing everything.
+Next, create a new script in your project. Click the big plus sign next to `Files` and then script. You can name this file whatever you'd like but the wiki will refer to this file as `calendarIds`. Copy the contents of the [`calendarIds`](https://github.com/hk21702/YA-GCal-Notion-Sync-Script/blob/main/calendarIds.js) from this GitHub repository into that newly created file in your project, replacing everything.
 
 ### Adding the Calendar Service 
 
